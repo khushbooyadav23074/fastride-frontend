@@ -1,0 +1,46 @@
+/* frontend/src/components/Footer/Footer.module.css */
+.footerContainer {
+    background-color:lab(43.95% -6.72 -33.41); 
+    color: #f8f9fa; /* Light text */
+    padding: 40px 0;
+    font-size: 0.9rem;
+    border-radius: 8px 8px 0 0; /* Rounded only at top */
+}
+
+.footerContainer h5 {
+    color: #f8f9fa;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footerContainer p {
+    margin-bottom: 8px;
+}
+
+.footerLink {
+    color: #f8f9fa;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footerLink:hover {
+    color: var(--primary-color); /* Primary color on hover */
+    text-decoration: underline;
+}
+
+.socialIcons a {
+    color: #f8f9fa;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+.socialIcons a:hover {
+    color: var(--primary-color);
+}
+
+.footerHr {
+    border-color: hwb(215 23% 5% / 0.927);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,22 @@
+/* frontend/src/pages/NotFound.module.css */
+.notFoundPage {
+    min-height: 60vh; /* Ensure it takes up a good portion of the screen */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.statusCode {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #dc3545; /* Red color for error */
+    margin-bottom: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .statusCode {
+        font-size: 6rem;
+    }
+}

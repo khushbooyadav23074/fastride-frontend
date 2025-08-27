@@ -1,0 +1,194 @@
+/* frontend/src/styles/RideDetails.css */
+.ride-details-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+.ride-details-container h1 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.ride-summary-card, .user-info-section .info-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.ride-summary-card p, .info-card p {
+    margin: 8px 0;
+    font-size: 1.1em;
+}
+
+.ride-summary-card strong, .info-card strong {
+    color: #555;
+    min-width: 120px;
+    display: inline-block; /* Aligns text nicely */
+}
+
+.user-info-section h2 {
+    font-size: 1.5em;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+/* Status Badges */
+.status-pending { color: #ffc107; font-weight: bold; }
+.status-searching { color: #17a2b8; font-weight: bold; }
+.status-accepted { color: #28a745; font-weight: bold; }
+.status-driver-on-the-way, .status-arrived-at-pickup { color: #6f42c1; font-weight: bold; }
+.status-started { color: #0056b3; font-weight: bold; }
+.status-completed { color: #28a745; font-weight: bold; }
+.status-cancelled, .status-failed, .status-no-driver-found { color: #dc3545; font-weight: bold; }
+
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-action {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap; /* Prevent text wrapping on buttons */
+}
+
+.btn-action.primary {
+    background-color: #007bff;
+    color: white;
+}
+.btn-action.primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn-action.success {
+    background-color: #28a745;
+    color: white;
+}
+.btn-action.success:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-action.complete {
+    background-color: #1a7d1a; /* Darker green for completion */
+    color: white;
+}
+.btn-action.complete:hover {
+    background-color: #156215;
+    transform: translateY(-2px);
+}
+
+.btn-action.cancel {
+    background-color: #dc3545;
+    color: white;
+}
+.btn-action.cancel:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+.btn-action.accept {
+    background-color: #20c997; /* Tealish green */
+    color: white;
+}
+.btn-action.accept:hover {
+    background-color: #17a2b8;
+    transform: translateY(-2px);
+}
+
+.btn-action.reject {
+    background-color: #ffc107;
+    color: #333;
+}
+.btn-action.reject:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+}
+
+.btn-action.secondary {
+    background-color: #6c757d;
+    color: white;
+}
+.btn-action.secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+.modal-content textarea {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    min-height: 80px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Loading/Error States */
+.ride-details-container.loading,
+.ride-details-container.error {
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2em;
+    color: #666;
+}
+.ride-details-container.error {
+    color: #dc3545;
+    font-weight: bold;
+}

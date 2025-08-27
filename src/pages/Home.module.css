@@ -1,0 +1,56 @@
+/* frontend/src/pages/Home.module.css */
+/* Removed the empty .homePage ruleset */
+
+.featuresSection {
+    background-color: var(--light-bg);
+    padding-bottom: 5rem;
+}
+
+.servicesSection {
+    background-color: #ffffff;
+    padding-bottom: 5rem;
+}
+
+.downloadAppSection {
+    background-color: #e9ecef;
+    padding: 5rem 0;
+}
+
+.downloadAppSection img {
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 12px; /* Rounded corners for the mockup image */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.driverCtaSection {
+    background-color: var(--primary-color); /* Primary color */
+    border-radius: 50px 50px 0 0; /* More pronounced rounded top */
+    overflow: hidden;
+}
+
+/* Responsive adjustments for sections */
+@media (max-width: 768px) {
+    .featuresSection, .servicesSection, .downloadAppSection, .driverCtaSection {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .downloadAppSection img {
+        max-height: 300px;
+    }
+}/* frontend/src/pages/Home.module.css */
+.homePage {
+    /* Example: Add some top/bottom padding to the entire home page content */
+    padding-top: 20px;
+    padding-bottom: 20px;
+    /* Example: Set a default background color for the page */
+    background-color: #fcfcfc;
+}
+
+.featuresSection {
+    background-color: var(--light-bg);
+    padding-bottom: 5rem;
+}
+
+/* ... (rest of your CSS) ... */

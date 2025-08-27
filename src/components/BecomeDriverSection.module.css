@@ -1,0 +1,78 @@
+/* frontend/src/components/BecomeDriverSection.module.css */
+
+.becomeDriverSection {
+  /* Adjusted padding for a prominent but not excessively large section */
+  padding: 100px 0; /* Previously 150px, now a substantial but moderate size */
+   background-color:hwb(201 45% 6%); /* Dark blue/grey background */
+  color: #fff;
+  text-align: center;
+}
+
+.sectionTitle {
+  /* Adjusted font size to be impactful but not overwhelming */
+  font-size: clamp(2.5rem, 5vw, 3.8rem); /* Between original and 'very large' */
+  font-weight: 700;
+  margin-bottom: 30px; /* Adjusted margin */
+}
+
+.sectionDescription {
+  /* Adjusted font size for good readability */
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem); /* Between original and 'very large' */
+  max-width: 900px; /* Slightly reduced max-width from 1000px */
+  margin: 0 auto 50px auto; /* Adjusted vertical margin */
+  line-height: 1.6;
+}
+
+.ctaButton {
+  background-color: #fff; /* White button */
+  border-color: #fff;
+  color: #2c3e50; /* Dark text on button */
+  font-weight: 600;
+  padding: 18px 50px; /* Slightly reduced padding from 'very large' */
+  border-radius: 10px;
+  font-size: 1.15rem; /* Adjusted font size for button text */
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.ctaButton:hover {
+  background-color: #f0f2f5; /* Light grey on hover */
+  color: #007bff; /* Primary blue text on hover */
+  transform: translateY(-4px); /* Subtle lift effect */
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) { /* Adjust for medium devices */
+  .becomeDriverSection {
+    padding: 80px 0; /* Slightly reduced for tablets */
+  }
+  .sectionTitle {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+  }
+  .sectionDescription {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    margin-bottom: 35px;
+  }
+  .ctaButton {
+    padding: 15px 40px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 767px) { /* Adjust for small devices */
+  .becomeDriverSection {
+    padding: 60px 0; /* More reduced for mobile */
+  }
+  .sectionTitle {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 25px;
+  }
+  .sectionDescription {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    margin-bottom: 25px;
+    max-width: 90%;
+  }
+  .ctaButton {
+    padding: 12px 30px;
+    font-size: 0.95rem;
+  }
+}

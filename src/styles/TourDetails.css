@@ -1,0 +1,185 @@
+/* frontend/src/styles/TourDetails.css */
+
+.tour-details-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+.tour-details-container h1 {
+    text-align: center;
+    color: #007bff; /* Primary blue for headings */
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.tour-summary-card, .user-info-section .info-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tour-summary-card p, .info-card p {
+    margin: 8px 0;
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+
+.tour-summary-card strong, .info-card strong {
+    color: #555;
+    min-width: 150px; /* Adjust as needed for alignment */
+    display: inline-block;
+    vertical-align: top; /* Align with top of content if multiline */
+}
+
+.user-info-section h2 {
+    font-size: 1.5em;
+    color: #007bff;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Status Badges - You might adjust these based on your tour statuses */
+.status-pending { color: #ffc107; font-weight: bold; } /* Yellow for pending */
+.status-confirmed { color: #28a745; font-weight: bold; } /* Green for confirmed */
+.status-completed { color: #007bff; font-weight: bold; } /* Blue for completed */
+.status-cancelled { color: #dc3545; font-weight: bold; } /* Red for cancelled */
+/* Add more statuses as needed, e.g., 'started', 'rescheduled' */
+
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-action {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap; /* Prevent text wrapping on buttons */
+}
+
+.btn-action.primary {
+    background-color: #007bff;
+    color: white;
+}
+.btn-action.primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn-action.success {
+    background-color: #28a745;
+    color: white;
+}
+.btn-action.success:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-action.cancel {
+    background-color: #dc3545;
+    color: white;
+}
+.btn-action.cancel:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+.btn-action.secondary {
+    background-color: #6c757d;
+    color: white;
+}
+.btn-action.secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+.modal-content textarea {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    min-height: 80px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Loading/Error States */
+.tour-details-container.loading,
+.tour-details-container.error {
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2em;
+    color: #666;
+}
+.tour-details-container.error {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .tour-details-container {
+        margin: 20px;
+        padding: 15px;
+    }
+    .btn-action {
+        width: 100%;
+        margin-bottom: 10px; /* Add some space between stacked buttons */
+    }
+    .modal-content {
+        padding: 20px;
+    }
+}

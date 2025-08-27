@@ -1,0 +1,106 @@
+/* frontend/src/components/Navbar/Navbar.module.css */
+
+.navbarContainer {
+    background-color: hwb(201 45% 6%); /* Black background */
+    box-shadow: 0 4px 12px rgba(227, 229, 218, 0.5);
+    padding: 1rem 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #fff; /* Ensure text color is white if you add text back */
+    /* Add transition for smooth hover effects */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer; /* Indicate it's clickable */
+    padding: 5px; /* Add some padding around the logo area */
+    border-radius: 8px; /* Slightly round the brand area */
+}
+
+/* Hover effects for the entire logo brand area */
+.logo:hover {
+    transform: scale(1.05); /* Slightly enlarge the whole logo area */
+    /* Add a subtle glow/shadow on hover */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4), 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.companyLogoImage {
+    height: 50px;
+    width: auto;
+    /* Optional: Add a subtle filter for extra effect on hover, applied to image itself */
+    transition: filter 0.3s ease;
+}
+
+/* You can also add hover effects specifically for the image if desired */
+.logo:hover .companyLogoImage {
+    filter: brightness(1.2) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)); /* Make image brighter and add a small glow */
+}
+
+/* NavLink styling */
+.navLink {
+    margin: 0 10px;
+    color: #fff !important;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.navLink:hover {
+    color: #0e627d !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navLink.active {
+    color: #FF4B5C !important;
+    background-color: rgba(255, 75, 92, 0.1);
+    font-weight: 600;
+}
+
+/* Buttons */
+.navButton {
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .navbarContainer {
+        padding: 1rem;
+    }
+
+    .navLink, .navButton {
+        margin: 5px 0;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+}.companyLogoImage {
+    width: 130px;
+    height: auto;
+    object-fit: contain;
+    background-color: hwb(201 2% 78%); /* Same as navbar */
+    border-radius: 8px; /* Smooth edges */
+    padding: 4px; /* Optional spacing */
+    transition: filter 0.3s ease;
+}
+
+.logo {
+    padding: 8px 18px; /* Add horizontal padding */
+}
+.companyLogoImage {
+    /* ... previous styles ... */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); /* Soft outer glow */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Optional outline */
+}

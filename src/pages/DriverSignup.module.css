@@ -1,0 +1,80 @@
+/* frontend/src/pages/DriverSignup.module.css */
+
+.driverSignupCard {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* More pronounced shadow */
+  padding: 40px !important; /* Important to override default p-4 */
+  background-color: #f8f9fa; /* Light background for the card */
+}
+
+.driverSignupCard h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50; /* Dark heading color */
+  margin-bottom: 25px;
+}
+
+.driverSignupCard p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Style for the InputGroup text (the icon container) */
+.input-group > .input-group-text {
+  background-color: #e9ecef; /* Light gray background for icon */
+  border: 1px solid #ced4da;
+  border-right: none; /* No right border for seamless integration with input */
+  color: #495057; /* Icon color */
+  padding: 0.5rem 0.8rem; /* Adjust padding for icon */
+}
+
+/* Ensure the input itself has the correct border-radius on the left */
+.input-group > .form-control {
+  border-left: none; /* No left border to align with icon */
+  border-radius: 0.25rem; /* Standard Bootstrap border-radius */
+}
+/* Adjust border-radius specifically for first element in group */
+.input-group > .input-group-text:first-child {
+  border-top-left-radius: 0.25rem;
+  border-bottom-left-radius: 0.25rem;
+}
+.input-group > .form-control:not(:first-child) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+
+/* Style for specific form controls for better interaction */
+.form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+.otpButton {
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .driverSignupCard {
+    padding: 30px !important;
+  }
+  .driverSignupCard h1 {
+    font-size: 2rem;
+  }
+  .driverSignupCard p {
+    font-size: 1rem;
+  }
+  .input-group > .input-group-text {
+    padding: 0.4rem 0.6rem;
+  }
+  .form-text.text-muted { /* Adjust text for file upload hint */
+    margin-left: 0 !important;
+    display: block;
+    margin-top: 5px;
+  }
+}

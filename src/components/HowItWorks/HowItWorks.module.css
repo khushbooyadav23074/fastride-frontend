@@ -1,0 +1,101 @@
+/* frontend/src/components/HowItWorks/HowItWorks.module.css */
+
+.howItWorksSection {
+  padding: 80px 0;
+  background-color: #f8f9fa; /* Light grey background */
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 3rem); /* Responsive heading size */
+  color: #2c3e50; /* Dark blue color */
+  font-weight: 700;
+  margin-bottom: 50px;
+}
+
+.stepCard {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%; /* Ensures cards in a row have equal height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.stepCard:hover {
+  transform: translateY(-8px); /* Lift effect on hover */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12); /* Stronger shadow on hover */
+}
+
+.stepIcon {
+  font-size: 3.8rem; /* Large icon size */
+  color: #007bff; /* Primary blue color for icons */
+  margin-bottom: 25px;
+  display: block; /* Ensure it takes full width and breaks line */
+}
+
+.stepTitle {
+  font-size: 1.8rem;
+  color: #34495e; /* Slightly lighter dark blue */
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.stepDescription {
+  font-size: 1rem;
+  color: #6c757d; /* Muted text color */
+  line-height: 1.6;
+}
+
+.learnMoreButton {
+  background-color: #007bff;
+  border-color: #007bff;
+  font-weight: 600;
+  padding: 12px 30px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.learnMoreButton:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+  transform: translateY(-2px); /* Subtle lift effect */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) { /* Medium devices */
+  .howItWorksSection {
+    padding: 60px 0;
+  }
+  .stepIcon {
+    font-size: 3.2rem;
+  }
+  .stepTitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) { /* Small devices */
+  .howItWorksSection {
+    padding: 40px 0;
+  }
+  .sectionTitle {
+    margin-bottom: 40px;
+  }
+  .stepIcon {
+    font-size: 3rem;
+  }
+  .stepTitle {
+    font-size: 1.3rem;
+  }
+  .stepDescription {
+    font-size: 0.95rem;
+  }
+  .learnMoreButton {
+    padding: 10px 25px;
+    font-size: 0.95rem;
+  }
+}

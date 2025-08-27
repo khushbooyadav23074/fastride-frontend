@@ -1,0 +1,371 @@
+/* frontend/src/components/Auth.module.css (Split-Screen Design - v3 - Fixed) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color-dark: hwb(227 18% 5%); /* Deep Purple for active side */
+  --primary-color-light: #244dc8; /* Lighter Purple */
+  --secondary-color-bg: #f0f2f5; /* Light Grey for inactive side */
+  --secondary-color-text: #666; /* Darker grey text */
+  --white: #ffffff;
+  --text-dark: #333;
+  --border-light: #e0e0e0;
+  --font-inter: 'Inter', sans-serif;
+  --transition-speed: 0.6s ease-in-out; /* Slightly slower for smoother animation */
+}
+
+.authPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0e0e0; /* Overall lighter background */
+  font-family: var(--font-inter);
+  overflow: hidden; /* Prevent scrollbars from content outside view */
+  padding: 20px;
+}
+
+.authContainer {
+  display: flex;
+  width: 900px; /* Fixed width for the entire card, adjust as needed */
+  height: 550px; /* Fixed height for the entire card */
+  background-color: var(--white);
+  border-radius: 40px; /* Large border radius for the overall container */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15); /* Soft shadow */
+  overflow: hidden; /* Crucial for internal rounded corners */
+  position: relative;
+  transition: transform var(--transition-speed);
+}
+
+.authContainer.rightPanelActive {
+  /* This class will not transform the container itself, but trigger child animations */
+  position: relative; /* Added to resolve empty ruleset warning/error */
+}
+
+
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%; /* Each panel takes half the width */
+  transition: transform var(--transition-speed), z-index var(--transition-speed); /* Transition z-index too */
+}
+
+/* Sign In Panel (Left side by default) */
+.signInPanel {
+  left: 0;
+  background-color: var(--white);
+  color: var(--text-dark);
+  border-top-left-radius: 40px;
+  border-bottom-left-radius: 40px;
+  z-index: 2; /* Initially on top */
+  transform: translateX(0%);
+}
+.authContainer.rightPanelActive .signInPanel {
+  transform: translateX(100%); /* Slide out to the right */
+  z-index: 1; /* Move behind other panels */
+}
+
+/* Sign Up Panel (Right side logically, starts hidden left) */
+.signUpPanel {
+  left: 0;
+  background-color: var(--white);
+  color: var(--text-dark);
+  border-top-right-radius: 40px; /* Matches the overlay when it slides */
+  border-bottom-right-radius: 40px;
+  z-index: 1; /* Initially behind sign in panel */
+  transform: translateX(-100%); /* Start off-screen to the left */
+}
+.authContainer.rightPanelActive .signUpPanel {
+  transform: translateX(0%); /* Slide in from the left to become visible */
+  z-index: 2; /* Bring to front when active */
+}
+
+
+/* Overlay Panel (Right side by default, has the purple background) */
+.overlayPanel {
+  left: 50%; /* Starts at the right half */
+  background: linear-gradient(135deg, var(--primary-color-light), var(--primary-color-dark)); /* Purple gradient */
+  color: var(--white);
+  border-radius: 40px; /* Overall border radius, will be clipped */
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  z-index: 3; /* Always on top for interaction */
+  transform: translateX(0%);
+  transition: transform var(--transition-speed), border-radius var(--transition-speed);
+}
+
+.authContainer.rightPanelActive .overlayPanel {
+  transform: translateX(-100%); /* Slide overlay to the left */
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: 40px; /* Give it the left rounded corners when moved */
+  border-bottom-left-radius: 40px;
+}
+
+
+.panelContent {
+  text-align: center;
+  width: 100%;
+}
+
+.panelContent h2 {
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: var(--text-dark); /* Default for white panels */
+}
+
+/* Overlay specific content */
+.overlayPanel .panelContent h2 {
+    color: var(--white);
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.overlayPanel .panelContent p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 300px;
+}
+
+
+/* Form specific styling */
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form h2 {
+  font-weight: 700;
+  margin-bottom: 25px;
+  font-size: 2.2rem;
+  color: var(--text-dark);
+}
+
+.socialIcons {
+  margin: 15px 0 25px;
+  display: flex;
+  gap: 15px;
+}
+
+.socialIcons button {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  transition: all var(--transition-speed);
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.socialIcons button:hover {
+  border-color: var(--primary-color-light);
+  color: var(--primary-color-dark);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.formSmallText {
+  font-size: 0.85rem;
+  color: var(--secondary-color-text);
+  margin-bottom: 15px;
+}
+
+.formLabel {
+  align-self: flex-start; /* Align labels to the left */
+  margin-bottom: 5px;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+}
+
+.formControl {
+  background-color: var(--secondary-color-bg);
+  border: none;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  transition: background-color var(--transition-speed);
+}
+
+.formControl:focus {
+  background-color: #e8ebf0; /* Slightly darker on focus */
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(93, 168, 226, 0.3); /* Purple focus ring */
+}
+
+.forgotPasswordLink {
+  color: var(--primary-color-dark);
+  font-size: 0.85rem;
+  text-decoration: none;
+  margin-top: -5px; /* Adjust spacing */
+  margin-bottom: 20px;
+  transition: color var(--transition-speed);
+}
+
+.forgotPasswordLink:hover {
+  color: var(--primary-color-light);
+}
+
+.mainButton {
+  background: var(--primary-color-dark);
+  color: var(--white);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: transform var(--transition-speed), background var(--transition-speed);
+  box-shadow: 0 4px 15px rgba(11, 147, 174, 0.3);
+}
+
+.mainButton:hover {
+  background: var(--primary-color-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(31, 154, 241, 0.4);
+}
+
+/* Button for overlay panel (inverted style) */
+.ghostButton {
+  background-color: transparent;
+  border: 2px solid var(--white);
+  color: var(--white);
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+  margin-top: 20px;
+}
+
+.ghostButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.alert {
+  width: 100%;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .authContainer {
+    width: 100%;
+    max-width: 600px; /* Collapse to single column on smaller screens */
+    height: auto;
+    flex-direction: column;
+    border-radius: 20px;
+  }
+  .panel, .signInPanel, .signUpPanel, .overlayPanel {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-radius: 0; /* Remove specific panel border radii */
+    transform: translateX(0%) !important; /* Reset transforms */
+  }
+  .authContainer.rightPanelActive .overlayPanel {
+    border-radius: 0;
+  }
+  .overlayPanel {
+    padding: 30px 20px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .signInPanel, .signUpPanel {
+    padding: 30px 20px;
+  }
+  /* On small screens, hide the sign-in panel when rightPanelActive (sign up mode) */
+  .authContainer.rightPanelActive .signInPanel {
+    display: none;
+  }
+  /* On small screens, show the sign-up panel when rightPanelActive (sign up mode) */
+  .authContainer.rightPanelActive .signUpPanel {
+    display: flex;
+  }
+  /* In sign-up mode on small screens, the overlay should be on top */
+  .authContainer.rightPanelActive .overlayPanel {
+    order: -1; /* Move overlay to top visually */
+    border-top-left-radius: 20px; /* Ensure top corners are rounded */
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  /* In sign-in mode on small screens, the overlay should be at the bottom */
+  .authContainer:not(.rightPanelActive) .overlayPanel {
+    order: 1;
+    border-bottom-left-radius: 20px; /* Ensure bottom corners are rounded */
+    border-bottom-right-radius: 20px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .authContainer {
+    border-radius: 15px;
+  }
+  .panel, .signInPanel, .signUpPanel, .overlayPanel {
+    padding: 25px 15px;
+  }
+  .form h2 {
+    font-size: 1.8rem;
+  }
+  .overlayPanel .panelContent h2 {
+    font-size: 1.8rem;
+  }
+  .overlayPanel .panelContent p {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+  }
+  .mainButton, .ghostButton {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+  }
+  .socialIcons { 
+    gap: 10px;
+    margin: 10px 0 20px;
+  }
+  .socialIcons button {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}

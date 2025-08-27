@@ -1,0 +1,26 @@
+/* frontend/src/components/FeatureCard/FeatureCard.module.css */
+.featureCard {
+    border: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px; /* Space between cards on small screens */
+    border-radius: 12px; /* Slightly more rounded */
+}
+
+.featureCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15); /* More prominent shadow on hover */
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--primary-color); /* Primary color */
+    display: inline-flex; /* For better centering of emoji/icon */
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background-color: rgba(0, 123, 255, 0.1); /* Light background for icon */
+    border-radius: 50%; /* Circular background for icon */
+}

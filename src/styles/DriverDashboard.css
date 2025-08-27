@@ -1,0 +1,207 @@
+/* frontend/src/styles/DriverDashboard.css */
+.driver-dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #f0f2f5;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+}
+
+.driver-dashboard-container h1 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+.status-indicator {
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.status-indicator.online {
+    background-color: #e6ffe6; /* Light green */
+    color: #28a745;
+    border: 1px solid #28a745;
+}
+
+.status-indicator.offline {
+    background-color: #ffe6e6; /* Light red */
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.toggle-online-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    background-color: #007bff;
+    color: white;
+}
+
+.toggle-online-btn:hover {
+    background-color: #0056b3;
+}
+
+.dashboard-section {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-section h2 {
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.ride-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fafafa;
+    transition: transform 0.2s ease;
+}
+
+.ride-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.ride-card.active {
+    border-color: #28a745;
+    background-color: #e6ffe6;
+}
+
+.ride-card.incoming {
+    border-color: #ffc107;
+    background-color: #fff8e6;
+}
+
+.ride-card.history {
+    border-color: #e0e0e0;
+}
+
+.ride-card h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+.ride-card p {
+    margin: 5px 0;
+    font-size: 1em;
+}
+
+.ride-card strong {
+    color: #555;
+}
+
+/* Status Badges */
+.status-pending, .status-searching { color: #ffc107; font-weight: bold; }
+.status-accepted { color: #28a745; font-weight: bold; }
+.status-driver-on-the-way, .status-arrived-at-pickup { color: #6f42c1; font-weight: bold; }
+.status-started { color: #0056b3; font-weight: bold; }
+.status-completed { color: #28a745; font-weight: bold; }
+.status-cancelled, .status-failed, .status-no-driver-found, .status-rejected { color: #dc3545; font-weight: bold; }
+
+
+.ride-actions, .request-actions {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-driver-action {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-driver-action.primary { background-color: #007bff; color: white; }
+.btn-driver-action.primary:hover { background-color: #0056b3; transform: translateY(-1px); }
+
+.btn-driver-action.success { background-color: #28a745; color: white; }
+.btn-driver-action.success:hover { background-color: #218838; transform: translateY(-1px); }
+
+.btn-driver-action.complete { background-color: #1a7d1a; color: white; }
+.btn-driver-action.complete:hover { background-color: #156215; transform: translateY(-1px); }
+
+.btn-driver-action.accept { background-color: #20c997; color: white; }
+.btn-driver-action.accept:hover { background-color: #17a2b8; transform: translateY(-1px); }
+
+.btn-driver-action.reject { background-color: #ffc107; color: #333; }
+.btn-driver-action.reject:hover { background-color: #e0a800; transform: translateY(-1px); }
+
+.btn-driver-action.secondary { background-color: #6c757d; color: white; }
+.btn-driver-action.secondary:hover { background-color: #5a6268; transform: translateY(-1px); }
+
+.btn-driver-action.small {
+    padding: 5px 10px;
+    font-size: 0.8em;
+}
+
+.loading-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #007bff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.error-message {
+    color: #dc3545;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .driver-dashboard-container {
+        margin: 20px;
+        padding: 15px;
+    }
+    .ride-actions, .request-actions {
+        flex-direction: column;
+    }
+    .btn-driver-action {
+        width: 100%;
+    }
+}

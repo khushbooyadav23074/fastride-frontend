@@ -1,0 +1,31 @@
+/* frontend/src/components/ServiceCard/ServiceCard.module.css */
+.serviceCard {
+    border: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden; /* Ensures image corners are also rounded */
+}
+
+.serviceCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.cardImage {
+    height: 200px;
+    object-fit: cover; /* Ensures image covers the area without distortion */
+    width: 100%;
+    border-radius: 12px 12px 0 0; /* Rounded top corners for image */
+}
+
+.learnMoreLink {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.learnMoreLink:hover {
+    text-decoration: underline;
+}

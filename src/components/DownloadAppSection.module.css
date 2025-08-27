@@ -1,0 +1,98 @@
+/* frontend/src/components/DownloadAppSection.module.css */
+
+.downloadAppSection {
+  /* Reduced padding for a smaller section size */
+  padding: 60px 0; /* Original was 80px */
+ background-color:hwb(201 45% 6%); /* Blue gradient background */
+  color: #fff;
+}
+
+.appMockupImage {
+  /* Controls the image size to be 'medium' */
+  max-width: 75%; /* Limits the image to 75% of its column's width */
+  height: auto;
+  display: block; /* Ensures margin: auto works for centering */
+  margin: 0 auto; /* Centers the image within its column */
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.appMockupImage:hover {
+  transform: scale(1.02);
+}
+
+.sectionTitle {
+  /* Slightly reduced font size to fit smaller section */
+  font-size: clamp(1.8rem, 3.8vw, 2.8rem); /* Adjusted clamp values */
+  font-weight: 700;
+  margin-bottom: 20px; /* Slightly reduced margin */
+}
+
+.sectionDescription {
+  /* Slightly reduced font size to fit smaller section */
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem); /* Adjusted clamp values */
+  line-height: 1.6;
+  margin-bottom: 30px; /* Slightly reduced margin */
+}
+
+.appButtons {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* Slightly reduced gap */
+}
+
+.appStoreButton {
+  background-color: #343a40; /* Dark button background */
+  border-color: #343a40;
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 25px; /* Slightly reduced padding */
+  border-radius: 10px;
+  font-size: 0.95rem; /* Slightly reduced font size */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.appStoreButton:hover {
+  background-color: #212529;
+  transform: translateY(-3px); /* Subtle lift effect */
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) { /* Small devices */
+  .downloadAppSection {
+    padding: 50px 0; /* Further reduced padding for mobile */
+  }
+  .appMockupImage {
+    max-width: 85%; /* Make it slightly larger on small screens */
+    margin-bottom: 25px; /* Adjusted margin */
+  }
+  .sectionTitle {
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+    margin-bottom: 15px;
+  }
+  .sectionDescription {
+    font-size: clamp(0.9rem, 1.7vw, 1.05rem);
+    margin-bottom: 25px;
+  }
+  .appButtons {
+    flex-direction: column; /* Stack buttons vertically */
+    align-items: center;
+    gap: 10px; /* Reduced gap */
+  }
+  .appStoreButton {
+    width: 90%; /* Make buttons wider */
+    margin-right: 0 !important; /* Override me-3 */
+    margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) { /* Medium devices */
+  .appStoreButton {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  .appMockupImage {
+    max-width: 80%; /* Adjust for medium devices */
+  }
+}

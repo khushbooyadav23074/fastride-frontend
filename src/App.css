@@ -1,0 +1,20 @@
+/* frontend/src/App.css */
+/* Basic styling for the root element to enable sticky footer */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensures the page takes at least the full viewport height */
+}
+
+/* Main content area takes up available space, pushing footer down */
+main {
+  flex-grow: 1;
+}
+
+/* Optional: Basic body styling */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif; /* Using Inter font as per instructions */
+}

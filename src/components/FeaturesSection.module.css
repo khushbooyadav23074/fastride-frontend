@@ -1,0 +1,85 @@
+/* frontend/src/components/FeaturesSection.module.css */
+
+.featuresSection {
+  padding: 80px 0; /* Top and bottom padding for the section */
+  background-color: #f8f9fa; /* Light background to make it stand out */
+  text-align: center;
+}
+
+.featuresSection h2 {
+  font-size: clamp(2rem, 4vw, 3rem); /* Responsive heading size */
+  color: #2c3e50; /* Dark blue color */
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.featureCard {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%; /* Ensures cards in a row have equal height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.featureCard:hover {
+  transform: translateY(-10px); /* Lift effect on hover */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Stronger shadow on hover */
+}
+
+.featureIcon {
+  font-size: 3.5rem; /* Large icon size */
+  color: #007bff; /* Primary blue color for icons */
+  margin-bottom: 20px;
+}
+
+.featureTitle {
+  font-size: 1.6rem;
+  color: #34495e; /* Slightly lighter dark blue */
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.featureDescription {
+  font-size: 1rem;
+  color: #6c757d; /* Muted text color */
+  line-height: 1.6;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .featuresSection {
+    padding: 60px 0;
+  }
+  .featuresSection h2 {
+    margin-bottom: 40px;
+  }
+  .featureIcon {
+    font-size: 3rem;
+  }
+  .featureTitle {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .featuresSection {
+    padding: 40px 0;
+  }
+  .featuresSection h2 {
+    margin-bottom: 30px;
+  }
+  .featureIcon {
+    font-size: 2.8rem;
+  }
+  .featureTitle {
+    font-size: 1.2rem;
+  }
+  .featureDescription {
+    font-size: 0.9rem;
+  }
+}
